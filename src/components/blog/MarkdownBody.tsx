@@ -57,7 +57,7 @@ export default function MarkdownBody({ source }: { source: string }) {
               // Center paragraphs that are just a standalone image or an
               // anchor-wrapped image, so the max-width'd media sits in the middle
               // of the reading column rather than flush-left.
-              <p className="text-muted leading-relaxed mb-5 text-lg [&:has(>img:only-child)]:text-center [&:has(>a:only-child)]:text-center">
+              <p className="text-muted leading-relaxed mb-5 text-lg [&:has(>img:only-child)]:text-center [&:has(>a:only-child>img:only-child)]:text-center">
                 {children}
               </p>
             ),
