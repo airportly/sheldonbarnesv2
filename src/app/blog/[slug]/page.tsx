@@ -35,6 +35,7 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return {};
 
+
   const url = `${SITE}/blog/${slug}`;
   const fallbackOg = `${SITE}/og/books.jpg`;
   // Prefer socialImage (square brand card) over hero (in-post figure); fall
@@ -240,12 +241,12 @@ export default async function BlogPostPage({
               />
             </div>
           ) : post.hero ? (
-            <div className="rounded-2xl overflow-hidden mb-8 mx-auto max-w-sm border border-surface-light shadow-xl shadow-black/40">
+            <div className={`rounded-2xl overflow-hidden mb-8 mx-auto border border-surface-light shadow-xl shadow-black/40 ${post.slug === "immigration-reform-for-republicans-sovereignty-speed-system" ? "max-w-3xl" : "max-w-sm"}`}>
               <Image
                 src={post.hero}
                 alt={post.heroAlt}
-                width={1400}
-                height={900}
+                width={post.slug === "immigration-reform-for-republicans-sovereignty-speed-system" ? 1200 : 1400}
+                height={post.slug === "immigration-reform-for-republicans-sovereignty-speed-system" ? 630 : 900}
                 className="w-full h-auto"
                 priority
               />
